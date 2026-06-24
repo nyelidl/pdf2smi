@@ -10,7 +10,7 @@ exportable SMILES set, with a clean Streamlit UI.
 | `app.py` | Streamlit UI (upload/inspect PDF, edit scaffold + fragment tables, build, export) |
 | `core.py` | PDF rendering/text extraction (PyMuPDF) + molecule assembly/validation (RDKit `molzip`) |
 | `requirements.txt` | Python (pip) dependencies |
-| `packages.txt` | Apt/system dependencies for Streamlit Cloud — intentionally empty; nothing here needs system packages |
+| `packages.txt` | Apt/system dependencies for Streamlit Cloud — `libxrender1` + `libxext6`, required by RDKit's `Chem.Draw` (2D rendering) module |
 
 ## Deploy on Streamlit Community Cloud
 
@@ -20,6 +20,8 @@ exportable SMILES set, with a clean Streamlit UI.
    pick the repo/branch → main file path `app.py` → Deploy.
 3. `requirements.txt` and `packages.txt` are picked up automatically by
    their exact filenames (`packages.txt`, **not** `package.txt`).
+   **Note:** Streamlit Cloud's apt step does not strip `#` comments from
+   `packages.txt` — every line must be a bare package name, nothing else.
 
 ## Run locally
 
