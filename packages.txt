@@ -1,0 +1,5 @@
+# No system (apt) packages are required by this app.
+# PDF rendering uses PyMuPDF and molecule handling uses RDKit -- both
+# ship self-contained manylinux wheels, so there's nothing to install
+# here. File kept (empty) because Streamlit Cloud looks for it by this
+# exact name: packages.txt (not package.txt).
